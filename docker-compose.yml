@@ -42,7 +42,7 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DB_NAME: ${POSTGRES_DB}
     ports:
-      - "3002:3002"
+      - "3005:3005"
     networks:
       - red-dwec-bd
     depends_on:
