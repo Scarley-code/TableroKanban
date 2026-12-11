@@ -36,6 +36,13 @@ app.post("/login", async (req, res) => {
   try {
     const nombreUsuario = req.body.Nombre;
     const contraseñaUsuario = req.body.Contraseña;
+
+    if (nombreUsuario === "" || contraseñaUsuario === "") {
+      return res
+        .status(401)
+        .json({ error: "Los campos no pueden estar vacíos " });
+    }
+
     let consulta =
       "SELECT usuarios.* FROM usuarios WHERE usuarios.nombre_usuario = $1";
     let params = [nombreUsuario];
@@ -55,7 +62,10 @@ app.post("/login", async (req, res) => {
       return res.status(401).json({ error: "Contraseña incorrecta" });
     }
 
-    req.session.usuario = usuario.nombre_usuario;
+    req.session.usuario = {
+      id_usuario: usuario.id,
+      nombre: usuario.nombre_usuario,
+    };
 
     return res.status(200).json({
       mensaje: "Sesión iniciada correctamente",
@@ -69,6 +79,13 @@ app.post("/registro", async (req, res) => {
   try {
     const nombreUsuario = req.body.Nombre;
     const contraseñaUsuario = req.body.Contraseña;
+
+    if (nombreUsuario === "" || contraseñaUsuario === "") {
+      return res
+        .status(401)
+        .json({ error: "Los campos no pueden estar vacíos " });
+    }
+
     const hashContraseña = await bcrypt.hash(contraseñaUsuario, SALT);
     let consulta =
       "INSERT INTO usuarios (nombre_usuario, contrasena_usuario) VALUES($1, $2)";
@@ -91,12 +108,30 @@ app.post("/registro", async (req, res) => {
 });
 
 app.get("/session", (req, res) => {
-  let usuario = req.session.usuario;
+  const usuario = req.session.usuario;
   if (!usuario) {
     return res.status(401).json({ error: "El usuario no existe" });
   } else {
-    return res.status(200).json({ mensaje: "OK", usuario: usuario });
+    return res.status(200).json({
+      mensaje: "OK",
+      usuario: { id_usuario: usuario.id_usuario, nombre: usuario.nombre },
+    });
   }
+});
+
+app.post("/session", (req, res) => {
+  if (req.body.Accion !== "cerrar_sesion") {
+    return res.status(400).json({ error: "Acción no válida" });
+  }
+
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({ error: "No se pudo cerrar la sesión" });
+    }
+
+    res.clearCookie("connect.sid");
+    return res.status(200).json({ mensaje: "Sesión cerrada" });
+  });
 });
 
 app.listen(PORT, "0.0.0.0", () => {

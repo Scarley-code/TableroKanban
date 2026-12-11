@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TableroKanban</title>
+    <title>TableroKanban Proyecto</title>
     <link rel="stylesheet" href="./style.css" />
     <link
       rel="stylesheet"
@@ -13,20 +13,43 @@
     />
   </head>
   <body>
-    <header>
-      <h1>Proyectos</h1>
-    </header>
-    <div id="tablero" class="proyectos">
-      <div class="card" style="width: 18rem">
-        <div class="card-body">
-          <h5 class="card-title">Ejemplo</h5>
-          <p class="card-text">
-            Este es un ejemplo de como se vería un proyecto en la pestaña
-            Proyectos.
-          </p>
-          <a href="proyecto.html" class="btn btn-primary">Ir al proyecto</a>
+    <div id="tablero" class="tablero">
+      <form id="opciones-tablero" action="index.html">
+        <button type="button" class="btn btn-outline-dark">
+          Crear tarjeta
+        </button>
+        <button
+          type="submit"
+          class="btn btn-outline-dark"
+          id="cerrar_sesion"
+          value="cerrar_sesion"
+        >
+          Cerrar sesión
+        </button>
+      </form>
+      <div class="tarjetas">
+        <div class="card" style="width: 18rem; background-color: red">
+          <div class="card-body">
+            <h5 id="IDEA" class="card-title">IDEA</h5>
+          </div>
+        </div>
+        <div class="card" style="width: 18rem; background-color: orange">
+          <div class="card-body">
+            <h5 id="TO DO" class="card-title">TO DO</h5>
+          </div>
+        </div>
+        <div class="card" style="width: 18rem; background-color: yellow">
+          <div class="card-body">
+            <h5 id="DOING" class="card-title">DOING</h5>
+          </div>
+        </div>
+        <div class="card" style="width: 18rem; background-color: greenyellow">
+          <div class="card-body">
+            <h5 id="DONE" class="card-title">DONE</h5>
+          </div>
         </div>
       </div>
     </div>
+    <script src="../js/script.js"></script>
   </body>
 </html>

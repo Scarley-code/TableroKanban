@@ -13,11 +13,9 @@
     />
   </head>
   <body>
-    <header>
-      <h1>Tablero Kanban</h1>
-    </header>
     <main>
       <form id="formulario" action="tablero.html">
+        <p id="estado"></p>
         <div class="form-group">
           <label for="nombre_usuario">Nombre de Usuario</label>
           <input
@@ -31,22 +29,24 @@
           <label for="contrasena">Contraseña</label>
           <input type="password" class="form-control" id="contraseña" />
         </div>
-        <button
-          type="submit"
-          class="btn btn-primary"
-          id="iniciar_sesion"
-          value="iniciar_sesion"
-        >
-          Iniciar sesión
-        </button>
-        <button
-          type="submit"
-          class="btn btn-primary"
-          id="registrarse"
-          value="registrarse"
-        >
-          Registrarse
-        </button>
+        <div class="botones-inicio">
+          <button
+            type="submit"
+            class="btn btn-outline-dark"
+            id="iniciar_sesion"
+            value="iniciar_sesion"
+          >
+            Iniciar sesión
+          </button>
+          <button
+            type="submit"
+            class="btn btn-outline-dark"
+            id="registrarse"
+            value="registrarse"
+          >
+            Registrarse
+          </button>
+        </div>
       </form>
     </main>
     <script src="../js/script.js"></script>

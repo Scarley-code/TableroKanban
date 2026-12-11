@@ -21,16 +21,42 @@ form {
     gap: 15px;
 }
 
-.proyectos {
+.botones-inicio {
     display: flex;
     flex-direction: row;
-    justify-content: space-around;
-    margin: 5%;
+    justify-content: center;
+    margin: 1%;
+    gap: 1%;
+}
+
+.error {
+    padding: 2%;
+    background-color: red;
+    color: white;
+}
+
+.exito {
+    padding: 2%;
+    background-color: green;
+    color: white;
+}
+
+.tablero {
+    display: flex;
+    flex-direction: column;
+}
+
+#opciones-tablero {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    margin: 1%;
+    gap: 1%;
 }
 
 .tarjetas {
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
-    margin: 5%;
+    margin: 2%;
 }
