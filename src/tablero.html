@@ -15,7 +15,13 @@
   <body>
     <div id="tablero" class="tablero">
       <form id="opciones-tablero" action="index.html">
-        <button type="button" class="btn btn-outline-dark">
+        <button
+          type="button"
+          class="btn btn-outline-dark"
+          data-bs-toggle="modal"
+          data-bs-target="#modal-tarjeta"
+          id="crear_tarjeta"
+        >
           Crear tarjeta
         </button>
         <button
@@ -31,25 +37,94 @@
         <div class="card" style="width: 18rem; background-color: red">
           <div class="card-body">
             <h5 id="IDEA" class="card-title">IDEA</h5>
+            <div class="lista-tareas" data-estado="IDEA"></div>
           </div>
         </div>
         <div class="card" style="width: 18rem; background-color: orange">
           <div class="card-body">
             <h5 id="TO DO" class="card-title">TO DO</h5>
+            <div class="lista-tareas" data-estado="TO DO"></div>
           </div>
         </div>
         <div class="card" style="width: 18rem; background-color: yellow">
           <div class="card-body">
             <h5 id="DOING" class="card-title">DOING</h5>
+            <div class="lista-tareas" data-estado="DOING"></div>
           </div>
         </div>
         <div class="card" style="width: 18rem; background-color: greenyellow">
           <div class="card-body">
             <h5 id="DONE" class="card-title">DONE</h5>
+            <div class="lista-tareas" data-estado="DONE"></div>
           </div>
         </div>
       </div>
     </div>
+    <div
+      class="modal fade"
+      id="modal-tarjeta"
+      tabindex="-1"
+      aria-labelledby="modal-tarjeta-titulo"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <form class="modal-content" id="formulario-tarjeta">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal-tarjeta-titulo">
+              Crear tarjeta
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <label for="titulo-tarjeta" class="form-label">Título</label>
+            <input
+              id="titulo-tarjeta"
+              name="titulo"
+              class="form-control"
+              maxlength="200"
+              required
+            />
+
+            <label for="descripcion-tarjeta" class="form-label mt-3">
+              Descripción
+            </label>
+            <textarea
+              id="descripcion-tarjeta"
+              name="descripcion"
+              class="form-control"
+              rows="4"
+            ></textarea>
+
+            <p
+              id="error-tarjeta"
+              class="text-danger mt-2 mb-0"
+              role="alert"
+            ></p>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Crear</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
     <script src="../js/script.js"></script>
   </body>
 </html>

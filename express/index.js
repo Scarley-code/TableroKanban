@@ -134,6 +134,51 @@ app.post("/session", (req, res) => {
   });
 });
 
+app.get("/tarjetas", async (req, res) => {
+  const usuario = req.session.usuario;
+  if (!usuario) {
+    return res.status(401).json({ error: "El usuario no existe" });
+  }
+
+  try {
+    let consulta =
+      "SELECT id, titulo, descripcion, estado, creada_en FROM tarjetas WHERE id_usuario = $1 ORDER BY creada_en DESC";
+    let params = [usuario.id_usuario];
+
+    const { rows } = await pool.query(consulta, params);
+
+    return res.status(200).json({ tarjetas: rows });
+  } catch (error) {
+    console.error("Error al obtener tarjetas:", error);
+    return res
+      .status(500)
+      .json({ error: "No se pudieron cargar las tarjetas" });
+  }
+});
+
+app.post("/tarjetas", async (req, res) => {
+  const usuario = req.session.usuario;
+  if (!usuario) {
+    return res.status(401).json({ error: "El usuario no existe" });
+  }
+
+  const titulo = req.body.titulo;
+  const descripcion = req.body.descripcion;
+
+  try {
+    let consulta =
+      "INSERT INTO tarjetas (id_usuario, titulo, descripcion, estado) VALUES ($1, $2, $3, 'TO DO') RETURNING id, titulo, descripcion, estado, creada_en";
+    let params = [usuario.id_usuario, titulo, descripcion];
+
+    const { rows } = await pool.query(consulta, params);
+
+    return res.status(201).json({ tarjeta: rows[0] });
+  } catch (error) {
+    console.error("Error al crear tarjeta:", error);
+    return res.status(500).json({ error: "No se pudo crear la tarjeta" });
+  }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log("Escuchando en el puerto " + PORT);
 });
