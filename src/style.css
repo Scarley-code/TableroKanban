@@ -67,3 +67,11 @@ form {
     padding: 10%;
     margin: 5%;
 }
+
+.lista-tareas {
+  min-height: 80px;
+}
+
+.lista-tareas[data-estado="DONE"] {
+    text-decoration: line-through;
+}

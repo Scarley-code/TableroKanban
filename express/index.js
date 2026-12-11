@@ -179,6 +179,61 @@ app.post("/tarjetas", async (req, res) => {
   }
 });
 
+app.post("/tarjetas/:id/estado", async (req, res) => {
+  const usuario = req.session.usuario;
+
+  if (!usuario) {
+    return res.status(401).json({ error: "El usuario no existe" });
+  }
+
+  const estados_validos = ["IDEA", "TO DO", "DOING", "DONE"];
+  const nuevo_estado = req.body.estado;
+
+  if (!estados_validos.includes(nuevo_estado)) {
+    return res.status(400).json({ error: "El estado no es válido" });
+  }
+
+  try {
+    let consulta =
+      "UPDATE tarjetas SET estado = $1 WHERE id = $2 AND id_usuario = $3 RETURNING id, titulo, descripcion, estado, creada_en";
+    let params = [nuevo_estado, req.params.id, usuario.id_usuario];
+    const { rows } = await pool.query(consulta, params);
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "No se encontró la tarjeta" });
+    }
+
+    return res.status(200).json({ tarjeta: rows[0] });
+  } catch (error) {
+    console.error("Error al mover tarjeta:", error);
+    return res.status(500).json({ error: "No se pudo mover la tarjeta" });
+  }
+});
+
+app.delete("/tarjetas/:id", async (req, res) => {
+  const usuario = req.session.usuario;
+
+  if (!usuario) {
+    return res.status(401).json({ error: "Debes iniciar sesión" });
+  }
+
+  try {
+    let consulta =
+      "DELETE FROM tarjetas WHERE id = $1 AND id_usuario = $2 RETURNING id";
+    let params = [req.params.id, usuario.id_usuario];
+    const { rows } = await pool.query(consulta, params);
+
+    if (rows.length === 0) {
+      return res.status(404).json({ error: "No se encontró la tarjeta" });
+    }
+
+    return res.status(200).json({ mensaje: "Tarjeta eliminada" });
+  } catch (error) {
+    console.error("Error al eliminar la tarjeta:", error);
+    return res.status(500).json({ error: "No se pudo eliminar la tarjeta" });
+  }
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log("Escuchando en el puerto " + PORT);
 });

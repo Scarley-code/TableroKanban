@@ -1,4 +1,8 @@
+"use strict";
+
 const URL = "http://127.0.0.1:3005";
+
+let tarjeta_arrastrada;
 
 const enviarFormulario = async (ruta, nombre, contraseña) => {
   const respuesta = await fetch(`${URL}${ruta}`, {
@@ -76,6 +80,12 @@ const mostrarTarjeta = (tarjeta) => {
 
   const tarjeta_html = document.createElement("div");
   tarjeta_html.classList.add("tarjeta-tarea");
+  tarjeta_html.id = `tarjeta-${tarjeta.id}`;
+  tarjeta_html.draggable = true;
+
+  tarjeta_html.addEventListener("dragstart", () => {
+    tarjeta_arrastrada = tarjeta_html;
+  });
 
   const titulo_html = document.createElement("h6");
   titulo_html.textContent = tarjeta.titulo;
@@ -83,9 +93,48 @@ const mostrarTarjeta = (tarjeta) => {
   const descripcion_html = document.createElement("p");
   descripcion_html.textContent = tarjeta.descripcion || "";
 
+  const boton_eliminar = document.createElement("button");
+  boton_eliminar.type = "button";
+  boton_eliminar.textContent = "Eliminar";
+
+  boton_eliminar.addEventListener("click", async () => {
+    const resultado = await eliminarTarjeta(tarjeta.id);
+
+    if (resultado.ok) {
+      tarjeta_html.remove();
+    } else {
+      console.error("Error:", resultado.datos.error);
+    }
+  });
+
   tarjeta_html.appendChild(titulo_html);
   tarjeta_html.appendChild(descripcion_html);
+  tarjeta_html.appendChild(boton_eliminar);
   lista_tarjetas.appendChild(tarjeta_html);
+};
+
+const cambiarEstadoTarjeta = async (id_tarjeta, estado) => {
+  const respuesta = await fetch(`${URL}/tarjetas/${id_tarjeta}/estado`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ estado: estado }),
+  });
+
+  const datos = await respuesta.json();
+  return { ok: respuesta.ok, datos };
+};
+
+const eliminarTarjeta = async (id_tarjeta) => {
+  const respuesta = await fetch(`${URL}/tarjetas/${id_tarjeta}`, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+  const datos = await respuesta.json();
+  return { ok: respuesta.ok, datos };
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -185,6 +234,39 @@ document.addEventListener("DOMContentLoaded", async () => {
         } else {
           error_tarjeta.textContent = resultado.datos.error;
         }
+      });
+
+      const listas_tarjetas = document.querySelectorAll(".lista-tareas");
+
+      listas_tarjetas.forEach((lista) => {
+        lista.addEventListener("dragover", (evento) => {
+          evento.preventDefault();
+        });
+
+        lista.addEventListener("drop", async (evento) => {
+          evento.preventDefault();
+
+          if (
+            !tarjeta_arrastrada ||
+            tarjeta_arrastrada.parentElement === lista
+          ) {
+            return;
+          }
+
+          const id_tarjeta = tarjeta_arrastrada.id.replace("tarjeta-", "");
+          const nuevo_estado = lista.dataset.estado;
+          const resultado = await cambiarEstadoTarjeta(
+            id_tarjeta,
+            nuevo_estado,
+          );
+
+          if (resultado.ok) {
+            lista.appendChild(tarjeta_arrastrada);
+            tarjeta_arrastrada = null;
+          } else {
+            console.error("Error:", resultado.datos.error);
+          }
+        });
       });
 
       opciones_tablero.addEventListener("submit", async (evento) => {
